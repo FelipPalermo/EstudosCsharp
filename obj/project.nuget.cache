@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "qhziYw57bDqi7v0HIQdXUl815zLaJAauZjGGbJHoCPv3QaQp2ZnB+Sf1k1j57XCszottJ0jqsTHablj/Tt8fNg==",
+  "success": true,
+  "projectFilePath": "/home/palermo/Desktop/Projetos/OOP/OOP.csproj",
+  "expectedPackageFiles": [
+    "/home/palermo/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.20/microsoft.aspnetcore.app.ref.8.0.20.nupkg.sha512"
+  ],
+  "logs": []
+}
