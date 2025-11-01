@@ -1,0 +1,65 @@
+Passos a seguir para fazer uma  webapi no c# 
+
+1 - dotnet new webapi -n NomeDoProjeto --use-controllers 
+( -n = nome | --use-controllers = nao usar minimal api ) 
+
+2 - dotnet tool install --global dotnet-ef 
+( Instalar dotnet-ef ( entity framework ) )
+
+3 - dotnet add package Microsoft.EntityFrameworkCore.Design
+
+4 - dotnet add package Pomelo.EntityFrameworkCore.MySql
+( Usar pomelo, pois da menos conflito de versao que o da oracle )
+( pode ser outro se nao formos usar Mysql ) 
+
+5 - Conexao padrao no Appsettings.json
+(   },
+  "ConnectionStrings": {
+    "ConexaoPadrao": "Server=localhost;Database=contatosAPI;User Id=root;Password=0000;Port=3306;"
+  },
+  "AllowedHosts": "*"
+	}
+)
+
+6 - Criar a classe com qual vamos trabalhar, nesse exemplo a classe é ( Contato ) 
+a classe tem : int id | string Nome | string Telefone | bool Ativo ( verificar se esta ativo ou nao )  
+
+7 - criar pasta "Context" 
+
+8 - criar nosso contexto, nesse exemplo ( AgendaContext.cs )
+o contexto é basicamente o nosso banco referente a um set de dados, 
+ao usar DbSet<T>, a classe criada no 6, vira uma entidade 
+( Entidade = classe que é transpassada para o DB ) 
+
+9 - Adicionar contexto no builder : 
+builder.Services.AddDbContext<AgendaContext>(options =>
+    options.UseMySQL(builder.Configuration.GetConnectionString("ConexaoPadrao")));
+
+Isso faz com que o EF faça as operações e decisões por baixo dos panos,
+sem que a gente tenha que programar tudo. 
+
+
+10 - criar migration
+Migration basicamente é transformar os DbSet em tabelas, para isso usamos : 
+dotnet-ef migrations add (Nome da migration aqui)
+
+11 - dotnet-ef database update
+
+
+
+[Opcional]
+12 - dotnet new controller -name ContatoController --output Controllers
+isso cria um controlelr pelo cmd.
+
+Criar classe pelo cli
+dotnet new class -n Contato
+
+
+Explicações : 
+Ao usar o migrations, o Entity framework pega tudo que é DbSet e transdforma em banco de dados,
+nesse caso, referente as classes, transforma em tabelas. No exemplo usamos contatos,
+entao contatos vira uma tabela com seus atributos usados como colunas. 
+
+Ao usar a api, o entity define atuomaticamente com o que estamos lindando, apartir do builder
+isso faz com que ele consiga fazer decisões precisas sobre que tabela e que dados pegar,
+claro, quando a gente programa certo. 
