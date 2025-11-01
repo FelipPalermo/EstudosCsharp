@@ -35,6 +35,12 @@ ao usar DbSet<T>, a classe criada no 6, vira uma entidade
 builder.Services.AddDbContext<AgendaContext>(options =>
     options.UseMySQL(builder.Configuration.GetConnectionString("ConexaoPadrao")));
 
+Usando Pomello
+builder.Services.AddDbContext<CachorroContext>(options =>
+    options.UseMySql(builder.Configuration.GetConnectionString("ConexaoPadrao"),
+        ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("ConexaoPadrao"))));
+
+
 Isso faz com que o EF faça as operações e decisões por baixo dos panos,
 sem que a gente tenha que programar tudo. 
 

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("testecsharp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a7dc4951e2513e374e0f476d28bfed52a0bef4b")]
 [assembly: System.Reflection.AssemblyProductAttribute("testecsharp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("testecsharp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
